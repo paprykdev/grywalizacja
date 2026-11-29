@@ -7,6 +7,7 @@ import {
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { ThemeProvider } from 'next-themes';
 import { toast } from 'sonner';
+import { Toaster } from '@/components/ui/sonner';
 
 export function createQueryClient() {
   return new QueryClient({
@@ -33,6 +34,7 @@ export function Providers({
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
       <QueryClientProvider client={client}>
         {children}
+        <Toaster richColors />
         {import.meta.env.DEV && <ReactQueryDevtools />}
       </QueryClientProvider>
     </ThemeProvider>
