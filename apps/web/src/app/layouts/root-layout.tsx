@@ -1,7 +1,6 @@
 import { NavLink, Outlet } from 'react-router';
 
 import { ModeToggle } from '@/components/mode-toggle';
-import { Toaster } from '@/components/ui/sonner';
 import { cn } from '@/lib/utils';
 
 const navItems = [
@@ -41,8 +40,6 @@ export function RootLayout() {
       <main className="mx-auto max-w-4xl px-4 py-8">
         <Outlet />
       </main>
-
-      <Toaster richColors />
     </div>
   );
 }

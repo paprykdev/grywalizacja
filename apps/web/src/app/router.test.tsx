@@ -23,4 +23,10 @@ describe('router', () => {
     renderAt('/does-not-exist');
     expect(await screen.findByText('Page not found')).toBeInTheDocument();
   });
+  it('renders the login page', async () => {
+    renderAt('/login');
+    expect(
+      await screen.findByRole('button', { name: 'Log in' }),
+    ).toBeInTheDocument();
+  });
 });
