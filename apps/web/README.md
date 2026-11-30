@@ -57,6 +57,10 @@ Import from `src` with the `@/` alias (`import { Button } from '@/components/ui/
 
 To navigate, use `<Link to="/games">` or `useNavigate()` from `react-router`. To read URL params, use `useParams()`.
 
+### Protect a page
+
+Wrap protected routes in `src/app/router.tsx` with `<ProtectedRoute />` (pass `allowedRoles` to restrict by role). Unauthenticated users are redirected to `/login`; users with a different role are redirected to their own dashboard.
+
 ### Add a shadcn component
 
 Run this inside `apps/web`:

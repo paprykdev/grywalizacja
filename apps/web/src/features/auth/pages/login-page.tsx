@@ -1,10 +1,15 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { useLogin } from '../api';
+import { useLogin, getDashboardPath, useMe } from '../api';
 import { LoginForm } from '../components/login-form';
+import { Navigate } from 'react-router';
 
 export function LoginPage() {
+  const { data: user, isError } = useMe();
   const login = useLogin();
 
+  if (!isError && user) {
+    return <Navigate to={getDashboardPath(user.role)} replace />;
+  }
   return (
     <div className="grid min-h-svh bg-background p-4 lg:grid-cols-2 lg:p-6">
       {/* Left brand panel from Figma (hidden on small screens) */}
