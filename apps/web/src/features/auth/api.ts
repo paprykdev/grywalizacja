@@ -1,4 +1,4 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiFetch } from '@/lib/api-client';
 // TODO: import AuthUser and LoginDto from '@repo/api' once #43 is merged
 
@@ -23,6 +23,16 @@ export const authKeys = {
   me: () => [...authKeys.all, 'me'] as const,
 };
 
+const ROLE_DASHBOARD: Record<UserRole, string> = {
+  ADMIN: '/admin',
+  TEACHER: '/teacher',
+  STUDENT: '/student',
+};
+
+export function getDashboardPath(role: UserRole): string {
+  return ROLE_DASHBOARD[role];
+}
+
 export function useLogin() {
   const queryClient = useQueryClient();
   return useMutation({
@@ -33,6 +43,25 @@ export function useLogin() {
       }),
     onSuccess: (user) => {
       queryClient.setQueryData(authKeys.me(), user);
+    },
+  });
+}
+
+export function useMe() {
+  return useQuery({
+    queryKey: authKeys.me(),
+    queryFn: () => apiFetch<AuthUser | null>('/auth/me'),
+    retry: false,
+  });
+}
+
+export function useLogout() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: () =>
+      apiFetch<{ ok: boolean }>('/auth/logout', { method: 'POST' }),
+    onSuccess: () => {
+      queryClient.setQueryData(authKeys.me(), null);
     },
   });
 }
