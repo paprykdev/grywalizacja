@@ -35,6 +35,8 @@ jobs:
 
     env:
       DATABASE_URL: postgresql://postgres:postgres@localhost:5432/grywalizacja_test
+      # AuthModule requires it at boot (getOrThrow); a throwaway value is fine in CI
+      JWT_SECRET: ci-test-secret
 
     steps:
       - uses: actions/checkout@v5
