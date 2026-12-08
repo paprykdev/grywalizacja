@@ -6,6 +6,7 @@ import { LinksPage } from '@/features/links/pages/links-page';
 import { HomePage } from '@/pages/home-page';
 import { NotFoundPage } from '@/pages/not-found-page';
 import { RouteErrorPage } from '@/pages/route-error-page';
+import { LoginPage } from '@/features/auth/pages/login-page';
 
 // Add new pages here. Nested routes render inside <Outlet /> of RootLayout.
 export const routes: RouteObject[] = [
@@ -19,6 +20,11 @@ export const routes: RouteObject[] = [
       { path: 'links/:id', element: <LinkDetailsPage /> },
       { path: '*', element: <NotFoundPage /> },
     ],
+  },
+  {
+    path: '/login',
+    element: <LoginPage />,
+    errorElement: <RouteErrorPage />,
   },
 ];
 
